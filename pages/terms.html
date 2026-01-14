@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - Edu Tech Ecosystem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --bg-main: #F8FAFC;
+            --text-main: #0F172A;
+            --text-secondary: #64748B;
+            --white: #FFFFFF;
+            --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.8;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--mobile-header-height, 110px);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        nav.scrolled {
+            height: calc(var(--mobile-header-height, 110px) - 10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px -4px rgba(79, 70, 229, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-auth {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: var(--mobile-header-height, 110px);
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 24px;
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            z-index: 999;
+            
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-auth .btn {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .legal-header h1 {
+                font-size: 36px;
+            }
+
+            .card {
+                padding: 24px;
+                border-radius: 24px;
+            }
+        }
+
+        .legal-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .legal-header h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 40px;
+            padding: 64px;
+            box-shadow: var(--shadow-premium);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section h2::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .section ul {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .section li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .section li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        /* --- Content Layout --- */
+        .legal-content {
+            padding-top: 140px;
+        }
+
+        /* --- Action --- */
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 40px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .back-home:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 40px 24px;
+                border-radius: 24px;
+            }
+
+            .legal-header h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar">
+        <div class="nav-content">
+                <a href="landing_page.html" class="logo">
+                <img src="../public/images/createx_logo.png" alt="Edu Tech Logo" style="height: auto; max-height: calc(var(--mobile-header-height, 110px) - 16px);">
+            </a>
+            <ul class="nav-links">
+                <li><a href="landing_page.html">Home</a></li>
+                <li><a href="landing_page.html#features">Experience</a></li>
+                <li><a href="contact.html">Support</a></li>
+                <li><a href="terms.html">Legal</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="user_login.html" class="btn btn-secondary"
+                    style="padding: 10px 24px; text-decoration: none;">Login</a>
+                <a href="user_registration.html" class="btn btn-primary"
+                    style="padding: 10px 24px; text-decoration: none;">Join Free</a>
+                <button class="menu-toggle" id="menuToggle">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="landing_page.html">Home</a>
+            <a href="landing_page.html#features">Experience</a>
+            <a href="contact.html">Support</a>
+            <a href="terms.html">Legal</a>
+            <hr style="border: none; border-top: 1px solid #F1F5F9;">
+            <a href="user_login.html">Login</a>
+            <a href="user_registration.html" style="color: var(--primary);">Join Edu Tech</a>
+        </div>
+    </nav>
+
+    <main class="container legal-content">
+        <header class="legal-header">
+            <div class="date-badge" style="background: #EEF2FF; color: #4F46E5; margin-bottom: 20px;">Effective Jan 2025
+            </div>
+            <h1>Rules of Engagement</h1>
+            <p style="color: var(--text-secondary); font-size: 18px;">Our Terms of Service define the mutual agreement
+                between Edu Tech and you.</p>
+        </header>
+
+        <div class="card">
+            <div class="section">
+                <h2>The Agreement</h2>
+                <p>Welcome to Edu Tech. By utilizing our ecosystem, you acknowledge that you have read, understood, and
+                    agreed to be bound by these functional guidelines. These terms govern all modules, APIs, and
+                    interfaces within our education infrastructure.</p>
+            </div>
+
+            <div class="section">
+                <h2>User Responsibility</h2>
+                <ul>
+                    <li>Security: You are the sole curator of your account credentials. Any data leakage resulting from
+                        shared access is your responsibility.</li>
+                    <li>Integrity: Use the platform for legitimate educational purposes. Fraudulent activity or system
+                        probing will result in immediate termination.</li>
+                    <li>Conduct: Professionalism is mandatory. Harassment or interference with other participants'
+                        learning experience is strictly prohibited.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Intellectual Property</h2>
+                <p>All computational logic, structural designs, and course modules curated within Edu Tech are the
+                    exclusive property of our network. You are granted a limited, non-exclusive license to utilize these
+                    resources for personal knowledge acquisition.</p>
+            </div>
+
+            <div class="section">
+                <h2>Service Reliability</h2>
+                <p>While we target 99.9% availability, Edu Tech operates on a "best effort" basis. We are not liable for
+                    incidental downtime caused by upstream network failures or critical system upgrades.</p>
+            </div>
+
+            <div class="section" style="border-top: 1px solid #F1F5F9; padding-top: 40px;">
+                <h2>Legal Contact</h2>
+                <p>Inquiries regarding these parameters should be directed to our compliance gateway:</p>
+                <p style="font-weight: 800; color: var(--primary); margin-top: 12px;">legal@edutech.lk</p>
+            </div>
+        </div>
+
+        <a href="landing_page.html" class="back-home">Close & Return to Dashboard</a>
+    </main>
+</body>
+
+</html>

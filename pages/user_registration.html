@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Edu Tech - Innovation Hub</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="../public/app.js"></script>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #EEF2FF;
+            --secondary: #64748B;
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-secondary: #64748B;
+            --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 90% 10%, rgba(79, 70, 229, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 10% 90%, rgba(129, 140, 248, 0.05) 0%, transparent 40%);
+        }
+
+        .reg-card {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-premium);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            z-index: 10;
+        }
+
+        .steps-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .step-indicator {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .step-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .step-curr {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .progress-container {
+            width: 100px;
+            height: 6px;
+            background: #F1F5F9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 50%;
+            transition: width 0.4s ease;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group.full {
+            grid-column: span 2;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+
+        .input-premium {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: #F8FAFC;
+            border: 2px solid #F1F5F9;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+
+        .input-premium:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .input-premium:disabled {
+            background: #F1F5F9;
+            cursor: not-allowed;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .role-card {
+            padding: 24px;
+            border-radius: 20px;
+            border: 2px solid #F1F5F9;
+            background: #F8FAFC;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            position: relative;
+        }
+
+        .role-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .role-card:hover {
+            border-color: #E2E8F0;
+        }
+
+        .role-card.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .role-icon {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            color: var(--primary);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .role-name {
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .role-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .basket-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0 10px 0;
+            display: block;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .subject-pill {
+            padding: 12px;
+            border-radius: 14px;
+            border: 2px solid #F1F5F9;
+            background: #F8FAFC;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .subject-pill input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .subject-pill:hover {
+            border-color: #E2E8F0;
+        }
+
+        .subject-pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn-prev {
+            flex: 1;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            background: #F1F5F9;
+            color: var(--text-secondary);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-prev:hover {
+            background: #E2E8F0;
+        }
+
+        .btn-next {
+            flex: 2;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-next:hover {
+            background: #4338CA;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .error-hint {
+            color: #EF4444;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .reg-card {
+                padding: 32px 24px;
+                border: none;
+                box-shadow: none;
+                background: transparent;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .back-to-home {
+                top: 20px;
+                left: 20px;
+            }
+        }
+
+        .back-to-home {
+            position: fixed;
+            top: 32px;
+            left: 32px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .back-to-home:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .back-to-home svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        @media (max-width: 640px) {
+            .reg-card {
+                padding: 24px;
+                border-radius: 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group.full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+
+    <a href="landing_page.html" class="back-to-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back to Home
+    </a>
+
+    <div class="reg-card">
+        <div class="steps-header">
+            <div class="step-indicator">
+                <span class="step-title" id="step-label">Step 1 of 2</span>
+                <span class="step-curr" id="step-name">Account Details</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <form id="registration-form">
+            <!-- Step 1 -->
+            <div id="step-1" class="step-content">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label class="input-label" for="username">Username</label>
+                        <input type="text" name="username" id="username" class="input-premium" placeholder="e.g. Thuvaj"
+                            required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="email">Email Address</label>
+                        <input type="email" name="email" id="email" class="input-premium" placeholder="name@domain.com"
+                            required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="password">Password</label>
+                        <input type="password" name="password" id="password" class="input-premium"
+                            placeholder="Min. 8 chars" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="confirmPassword">Confirm Password</label>
+                        <input type="password" name="confirmPassword" id="confirmPassword" class="input-premium"
+                            placeholder="Repeat password" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="step-2" class="step-content hidden">
+                <label class="input-label">Select your role</label>
+                <div class="role-grid">
+                    <label class="role-card" id="role-card-student">
+                        <input type="radio" name="role" value="student" onchange="handleRoleChange('student')">
+                        <div class="role-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                                <path
+                                    d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                            </svg>
+                        </div>
+                        <div class="role-name">Student</div>
+                        <div class="role-desc">Access learning material</div>
+                    </label>
+                    <label class="role-card" id="role-card-teacher">
+                        <input type="radio" name="role" value="teacher" onchange="handleRoleChange('teacher')">
+                        <div class="role-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div class="role-name">Teacher</div>
+                        <div class="role-desc">Manage your classroom</div>
+                    </label>
+                </div>
+
+                <div id="student-meta" class="hidden">
+                    <div class="input-group">
+                        <label class="input-label" for="grade">Grade Level</label>
+                        <select id="grade" name="grade" class="input-premium" style="font-weight: 700;">
+                            <option value="">Choose your grade</option>
+                            <optgroup label="Middle School">
+                                <option value="6">Grade 6</option>
+                                <option value="7">Grade 7</option>
+                                <option value="8">Grade 8</option>
+                                <option value="9">Grade 9</option>
+                            </optgroup>
+                            <optgroup label="Senior Secondary (O/L)">
+                                <option value="10">Grade 10</option>
+                                <option value="11">Grade 11</option>
+                            </optgroup>
+                            <optgroup label="Advanced Level (A/L)">
+                                <option value="12">Grade 12</option>
+                                <option value="13">Grade 13</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div id="subject-selection-container" class="hidden">
+                        <label class="input-label" id="subject-label">Curriculum Selection</label>
+                        <div id="subjects-render">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-3 cursor-pointer mt-8">
+                    <input type="checkbox" id="terms" style="accent-color: var(--primary);">
+                    <span class="text-xs font-semibold text-slate-500">I agree to the <a href="#"
+                            class="text-primary">Policy guidelines</a> and <a href="#" class="text-primary">Service
+                            Terms</a></span>
+                </label>
+            </div>
+
+            <div class="footer-actions">
+                <button type="button" id="prev-btn" class="btn-prev hidden">Previous</button>
+                <button type="button" id="next-btn" class="btn-next">Next Step</button>
+            </div>
+        </form>
+
+        <div
+            style="text-align: center; margin-top: 32px; font-size: 14px; color: var(--text-secondary); font-weight: 500;">
+            Already registered? <a href="user_login.html" style="color: var(--primary); font-weight: 700;">Login
+                Gateway</a>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        const curriculumData = {
+            '6-9': {
+                aesthetic: ["Art", "Music", "Dance", "Drama"]
+            },
+            '10-11': {
+                basket1: ["Geography", "Commerce", "Civics", "Tamil", "Sinhala"],
+                basket2: ["ICT", "Health Science", "Agriculture"],
+                basket3: ["Art", "Music", "Dance", "Drama & Theatre", "English Literature"]
+            },
+            '12-13': {
+                streams: ["Physical Science Stream", "Biological Science Stream", "Commerce Stream", "Arts Stream", "Technology Stream"]
+            }
+        };
+
+        function handleRoleChange(role) {
+            document.getElementById('role-card-student').classList.toggle('active', role === 'student');
+            document.getElementById('role-card-teacher').classList.toggle('active', role === 'teacher');
+            document.getElementById('student-meta').classList.toggle('hidden', role !== 'student');
+        }
+
+        document.getElementById('grade').addEventListener('change', function () {
+            const grade = parseInt(this.value);
+            const container = document.getElementById('subjects-render');
+            const parent = document.getElementById('subject-selection-container');
+
+            if (!grade) {
+                parent.classList.add('hidden');
+                return;
+            }
+
+            parent.classList.remove('hidden');
+            container.innerHTML = '';
+
+            if (grade >= 6 && grade <= 9) {
+                renderGroup(container, "Choose Aesthetic Subject", "aesthetic_subject", curriculumData['6-9'].aesthetic);
+            } else if (grade >= 10 && grade <= 11) {
+                renderGroup(container, "Basket 1", "basket_subject_1", curriculumData['10-11'].basket1);
+                renderGroup(container, "Basket 2", "basket_subject_2", curriculumData['10-11'].basket2);
+                renderGroup(container, "Basket 3", "basket_subject_3", curriculumData['10-11'].basket3);
+            } else if (grade >= 12 && grade <= 13) {
+                renderGroup(container, "Select Your Stream", "stream", curriculumData['12-13'].streams);
+            }
+        });
+
+        function renderGroup(container, title, name, list) {
+            const header = document.createElement('span');
+            header.className = 'basket-title';
+            header.textContent = title;
+            container.appendChild(header);
+
+            const grid = document.createElement('div');
+            grid.className = 'subject-grid';
+
+            list.forEach(item => {
+                const label = document.createElement('label');
+                label.className = 'subject-pill';
+                label.innerHTML = `<input type="radio" name="${name}" value="${item}" onchange="updatePills('${name}')"> ${item}`;
+                grid.appendChild(label);
+            });
+            container.appendChild(grid);
+        }
+
+        window.updatePills = (name) => {
+            const group = document.getElementsByName(name);
+            group.forEach(radio => {
+                const pill = radio.parentElement;
+                pill.classList.toggle('active', radio.checked);
+            });
+        };
+
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+
+        nextBtn.onclick = async () => {
+            if (currentStep === 1) {
+                const username = document.getElementById('username').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const confirm = document.getElementById('confirmPassword').value;
+
+                if (!username || !email || !password) {
+                    EDUApp.showAlert("Please complete all identity fields.", "error");
+                    return;
+                }
+                if (password !== confirm) {
+                    EDUApp.showAlert("Keys do not match.", "error");
+                    return;
+                }
+
+                nextBtn.innerHTML = '<div class="spinner"></div> Validating...';
+                nextBtn.disabled = true;
+
+                try {
+                    const res = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ phase: 1, username, email, password, confirm_password: confirm })
+                    });
+                    if (!res.ok) {
+                        const err = await res.json();
+                        EDUApp.showAlert(err.error, "error");
+                        return;
+                    }
+                    currentStep = 2;
+                    updateStepDisplay();
+                } catch (e) { EDUApp.showAlert("Connection failed.", "error"); }
+                finally {
+                    nextBtn.innerHTML = "Next Step";
+                    nextBtn.disabled = false;
+                }
+            } else {
+                // Final submission
+                const formData = new FormData(document.getElementById('registration-form'));
+                const payload = { phase: 2 };
+                formData.forEach((value, key) => payload[key] = value);
+
+                if (!payload.role) { EDUApp.showAlert("Please select a persona.", "error"); return; }
+                if (!document.getElementById('terms').checked) { EDUApp.showAlert("Policy agreement required.", "error"); return; }
+
+                if (payload.grade) payload.grade = `Grade ${payload.grade}`;
+
+                nextBtn.innerHTML = '<div class="spinner"></div> Creating Profile...';
+                nextBtn.disabled = true;
+
+                try {
+                    const res = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        window.location.href = `email_verification_pending.html?email=${encodeURIComponent(payload.email)}`;
+                    } else {
+                        const err = await res.json();
+                        EDUApp.showAlert(err.error, "error");
+                    }
+                } catch (e) { EDUApp.showAlert("Registration failed.", "error"); }
+                finally {
+                    nextBtn.innerHTML = "Finish Profile";
+                    nextBtn.disabled = false;
+                }
+            }
+        };
+
+        prevBtn.onclick = () => {
+            currentStep = 1;
+            updateStepDisplay();
+        };
+
+        function updateStepDisplay() {
+            document.getElementById('step-1').classList.toggle('hidden', currentStep === 2);
+            document.getElementById('step-2').classList.toggle('hidden', currentStep === 1);
+            prevBtn.classList.toggle('hidden', currentStep === 1);
+
+            const label = document.getElementById('step-label');
+            const name = document.getElementById('step-name');
+            const bar = document.getElementById('progress-bar');
+
+            if (currentStep === 1) {
+                label.textContent = "Step 1 of 2";
+                name.textContent = "Identity & Key";
+                bar.style.width = "50%";
+                nextBtn.textContent = "Next Step";
+            } else {
+                label.textContent = "Step 2 of 2";
+                name.textContent = "Role Configuration";
+                bar.style.width = "100%";
+                nextBtn.textContent = "Finish Profile";
+            }
+        }
+    </script>
+</body>
+
+</html>

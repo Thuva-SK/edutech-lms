@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Pending | Edu Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-glow: rgba(79, 70, 229, 0.15);
+            --bg-dark: #0F172A;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(226, 232, 240, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #F8FAFC;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+
+        /* Animated Background Elements */
+        .orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 20s infinite alternate;
+        }
+
+        .orb-1 {
+            background: radial-gradient(circle, #818CF8 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+        }
+
+        .orb-2 {
+            background: radial-gradient(circle, #C084FC 0%, transparent 70%);
+            bottom: -200px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+        }
+
+        .back-to-home {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            padding: 10px 18px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .back-to-home:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 24px;
+            border-radius: 32px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            position: relative;
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.1);
+        }
+
+        .icon-container::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 2px solid var(--primary);
+            border-radius: 32px;
+            opacity: 0.15;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.2;
+            }
+        }
+
+        .icon-container svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 6px;
+            letter-spacing: -1px;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .step-tag {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-resend {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-resend:hover:not(:disabled) {
+            transform: translateY(-3px);
+            background: #4338CA;
+            box-shadow: 0 15px 25px -5px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-resend:disabled {
+            background: #94A3B8;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 15px;
+            transition: color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            color: var(--primary);
+        }
+
+        .status-badge {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .status-success {
+            background: #F0FDF4;
+            color: #166534;
+            border: 1px solid #BBF7D0;
+            display: inline-block;
+        }
+
+        .status-error {
+            background: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+            display: inline-block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loader {
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #cooldown {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 480px) {
+            .back-to-home {
+                top: 20px;
+                left: 20px;
+                padding: 8px 14px;
+            }
+
+            .card {
+                padding: 40px 24px;
+                border-radius: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <a href="landing_page.html" class="back-to-home">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Back to Home
+    </a>
+
+    <div class="container">
+        <div class="card">
+            <div class="icon-container">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+            </div>
+
+            <h1 id="title">Verifying Identity</h1>
+            <p class="description" id="subtitle">We've dispatched a secure verification link to your email. Please
+                follow the instructions to activate your Edu Tech account.</p>
+
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-tag">01</div>
+                    <div class="step-text">Open your registered inbox</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-tag">02</div>
+                    <div class="step-text">Locate the email from <b>Edu Tech</b></div>
+                </div>
+                <div class="step-item">
+                    <div class="step-tag">03</div>
+                    <div class="step-text">Click the verification button</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-resend" id="resendBtn">
+                    <span>Resend Security Link</span>
+                </button>
+                <div id="cooldown" style="display: none;">Wait <span id="secs">60</span>s to resend</div>
+
+                <div id="status" class="status-badge"></div>
+
+                <a href="user_login.html" class="btn-secondary">Alternate Login Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email') || localStorage.getItem('pending_email');
+        const error = urlParams.get('error');
+
+        if (error === 'expired') {
+            document.getElementById('title').textContent = 'Link Expired';
+            document.getElementById('subtitle').textContent = 'Your security window has timed out. Please request a fresh verification link below.';
+        }
+
+        const resendBtn = document.getElementById('resendBtn');
+        const statusDiv = document.getElementById('status');
+        const cooldownDiv = document.getElementById('cooldown');
+        const secsSpan = document.getElementById('secs');
+
+        resendBtn.onclick = async () => {
+            if (!email) return;
+
+            resendBtn.disabled = true;
+            const originalText = resendBtn.innerHTML;
+            resendBtn.innerHTML = '<div class="loader"></div> <span>Sending...</span>';
+            statusDiv.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/resend_verification', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    statusDiv.textContent = 'A new link has been dispatched.';
+                    statusDiv.className = 'status-badge status-success';
+                    statusDiv.style.display = 'inline-block';
+                    startTimer(60);
+                } else {
+                    statusDiv.textContent = data.error || 'System communication error.';
+                    statusDiv.className = 'status-badge status-error';
+                    statusDiv.style.display = 'inline-block';
+                    resendBtn.disabled = false;
+                }
+            } catch (e) {
+                statusDiv.textContent = 'Connection failed. Try again later.';
+                statusDiv.className = 'status-badge status-error';
+                statusDiv.style.display = 'inline-block';
+                resendBtn.disabled = false;
+            } finally {
+                resendBtn.innerHTML = originalText;
+            }
+        };
+
+        function startTimer(duration) {
+            let timer = duration;
+            cooldownDiv.style.display = 'block';
+            resendBtn.disabled = true;
+
+            const interval = setInterval(() => {
+                secsSpan.textContent = timer;
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    cooldownDiv.style.display = 'none';
+                    resendBtn.disabled = false;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

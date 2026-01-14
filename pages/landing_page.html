@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edu Tech – Intelligent Education Ecosystem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-light: #EEF2FF;
+      --secondary: #6366F1;
+      --accent: #818CF8;
+      --bg-main: #F8FAFC;
+      --text-main: #0F172A;
+      --text-secondary: #64748B;
+      --white: #FFFFFF;
+      --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* --- Global Components --- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #4338CA;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -5px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--text-main);
+      border: 2px solid #F1F5F9;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--mobile-header-height, 80px);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      transition: var(--transition);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+    }
+
+    nav.scrolled {
+      height: calc(var(--mobile-header-height, 80px) - 10px);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-content {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 24px;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-box {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 16px -4px rgba(79, 70, 229, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 15px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: var(--mobile-header-height, 80px);
+      left: 0;
+      width: 100%;
+      background: var(--white);
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+      z-index: 999;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      padding-top: 180px;
+      padding-bottom: 120px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #F8FAFC 0%, rgba(238, 242, 255, 0.5) 100%);
+    }
+
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .shape-1 {
+      width: 500px;
+      height: 500px;
+      background: #4F46E5;
+      top: -100px;
+      left: -100px;
+      animation: pulse-glow 10s infinite alternate;
+    }
+
+    .shape-2 {
+      width: 400px;
+      height: 400px;
+      background: #818CF8;
+      bottom: -50px;
+      right: -50px;
+      animation: pulse-glow 12s infinite alternate-reverse;
+    }
+
+    @keyframes pulse-glow {
+      0% {
+        transform: scale(1);
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: scale(1.2);
+        opacity: 0.6;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+
+    .hero-title {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -1.5px;
+      color: var(--text-main);
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #4F46E5 0%, #818CF8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      /* Fix for some browsers */
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* --- Visual Mockup --- */
+    .hero-visual {
+      position: relative;
+      perspective: 2000px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow:
+        0 40px 60px -15px rgba(0, 0, 0, 0.1),
+        0 15px 25px -10px rgba(79, 70, 229, 0.1),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      transform: rotateY(-6deg) rotateX(4deg);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: rotateY(0) rotateX(0);
+      box-shadow:
+        0 50px 70px -15px rgba(0, 0, 0, 0.12),
+        0 20px 30px -10px rgba(79, 70, 229, 0.15);
+    }
+
+    .mockup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .mockup-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: #F8FAFC;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Floating Widgets */
+    .float-widget {
+      position: absolute;
+      background: white;
+      padding: 12px 20px;
+      border-radius: 14px;
+      box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 2;
+      border: 1px solid rgba(241, 245, 249, 1);
+      animation: float-y 5s ease-in-out infinite;
+    }
+
+    .widget-icon {
+      width: 32px;
+      height: 32px;
+      background: #ECFDF5;
+      color: #10B981;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes float-y {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* --- Features --- */
+    .features {
+      background: var(--white);
+      padding: 120px 0;
+    }
+
+    .footer-brand {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-header h2 {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .feature-card {
+      padding: 48px;
+      background: var(--bg-main);
+      border-radius: 32px;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      background: var(--white);
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-premium);
+      transform: translateY(-8px);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    .feature-card h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 100px 0 50px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .logo {
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand p {
+      max-width: 300px;
+      line-height: 1.8;
+    }
+
+    .footer-links h4 {
+      color: var(--white);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #94A3B8;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .copyright {
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 56px;
+      }
+
+      .hero-desc {
+        margin: 0 auto 40px auto;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-auth .btn {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 100px;
+        padding-bottom: 60px;
+      }
+
+      .hero-title {
+        font-size: 42px;
+        letter-spacing: -1px;
+      }
+
+      .hero-cta-group {
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-cta-group .btn {
+        width: 100%;
+      }
+
+      .glass-card {
+        transform: none !important;
+        margin-top: 40px;
+      }
+
+      .float-widget {
+        display: none;
+        /* Hide floating elements on mobile to prevent overflow */
+      }
+
+      .section-header h2 {
+        font-size: 32px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .footer-brand p {
+        margin: 0 auto;
+      }
+
+      .footer-links h4::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 2px;
+        background: var(--primary);
+        margin: 8px auto 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="navbar">
+    <div class="container nav-content">
+      <a href="landing_page.html" class="logo">
+        <img src="../public/images/createx_logo.png" alt="Edu Tech Logo" style="height: auto; max-height: calc(var(--mobile-header-height, 110px) - 16px);">
+      </a>
+      <ul class="nav-links">
+        <li><a href="landing_page.html">Home</a></li>
+        <li><a href="landing_page.html#features">Experience</a></li>
+        <li><a href="contact.html">Support</a></li>
+        <li><a href="terms.html">Legal</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="user_login.html" class="btn btn-secondary" style="padding: 10px 24px;">Login</a>
+        <a href="user_registration.html" class="btn btn-primary" style="padding: 10px 24px;">Join Free</a>
+        <button class="menu-toggle" id="menuToggle">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="landing_page.html">Home</a>
+      <a href="landing_page.html#features">Experience</a>
+      <a href="contact.html">Support</a>
+      <a href="terms.html">Legal</a>
+      <hr style="border: none; border-top: 1px solid #F1F5F9;">
+      <a href="user_login.html">Login</a>
+      <a href="user_registration.html" style="color: var(--primary);">Join Edu Tech</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="bg-shape shape-1"></div>
+      <div class="bg-shape shape-2"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span style="display:flex; width: 8px; height: 8px; background: currentColor; border-radius: 50%;"></span>
+            v2.0 is Live
+          </div>
+          <h1 class="hero-title">Unlock Your Full <br><span>Academic Potential</span></h1>
+          <p class="hero-desc">
+            Experience the future of education with Edu Tech. An intelligent ecosystem designed to adapt to your
+            learning
+            style, providing real-time analytics and personalized growth paths.
+          </p>
+          <div class="hero-cta-group">
+            <a href="user_registration.html" class="btn btn-primary" style="padding: 18px 36px; font-size: 17px;">
+              Get Started Free
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-secondary" style="padding: 18px 32px; font-size: 17px;">
+              View Features
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glass-card">
+            <div class="mockup-header">
+              <div style="display: flex; gap: 10px;">
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #EF4444;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #F59E0B;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #10B981;"></div>
+              </div>
+              <div style="font-size: 12px; font-weight: 600; color: #94A3B8;">Student Dashboard</div>
+            </div>
+
+            <div class="mockup-stats">
+              <!-- Stat 1 -->
+              <div class="stat-box">
+                <div class="stat-icon" style="background: #4F46E5;">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path d="M12 20V10M18 20V4M6 20v-4" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="stat-value">92%</div>
+                  <div class="stat-label">Average Score</div>
+                </div>
+              </div>
+
+              <!-- Stat 2 -->
+              <div class="stat-box">
+                <div class="stat-icon" style="background: #8B5CF6;">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="stat-value">12h</div>
+                  <div class="stat-label">Study Time</div>
+                </div>
+              </div>
+
+              <!-- Stat 3 (Full Width in visual) -->
+              <div class="stat-box"
+                style="grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <div class="stat-icon" style="background: #10B981;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
+                      viewBox="0 0 24 24">
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="stat-value" style="font-size: 18px;">Lesson Complete</div>
+                    <div class="stat-label">Intro to AI</div>
+                  </div>
+                </div>
+                <div
+                  style="background: #ECFDF5; color: #059669; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">
+                  +50 XP</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Widgets -->
+          <div class="float-widget" style="top: -20px; right: -20px; animation-delay: 1s;">
+            <div class="widget-icon">⚡</div>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: #0F172A;">Learning Streak</div>
+              <div style="font-size: 12px; color: #64748B;">7 Days Active</div>
+            </div>
+          </div>
+
+          <div class="float-widget" style="bottom: -30px; left: -30px; animation-delay: 2s; z-index: 3;">
+            <div class="widget-icon" style="background: #EEF2FF; color: #4F46E5;">🎓</div>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: #0F172A;">Course Certified</div>
+              <div style="font-size: 12px; color: #64748B;">Advanced Mathematics</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Master the <span>Platform</span></h2>
+          <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Everything you need to excel in the
+            digital age of learning.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon" style="background: #4F46E5;">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3>Intelligent Tutoring</h3>
+            <p style="color: var(--text-secondary);">Customized learning paths powered by AI that adapt to your unique
+              pace and style.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background: #6366F1;">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3>Academic Hub</h3>
+            <p style="color: var(--text-secondary);">Centralized dashboard for tracking every metric, from quiz scores
+              to lesson completion.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon" style="background: #818CF8;">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                <path d="M16 3.13a4 4 0 010 7.75" />
+              </svg>
+            </div>
+            <h3>Faculty Control</h3>
+            <p style="color: var(--text-secondary);">Advanced management systems for educators to monitor class progress
+              and results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="landing_page.html" class="logo">
+          <img src="../public/images/createx_logo.png" alt="Edu Tech Logo" style="height: auto; max-height: calc(var(--mobile-header-height, 110px) - 16px);">
+        </a>
+        <p>Empowering students and teachers in Sri Lanka with state-of-the-art AI education tools.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Ecosystem</h4>
+        <ul>
+          <li><a href="user_registration.html">Join Now</a></li>
+          <li><a href="user_login.html">Login</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Help Center</a></li>
+          <li><a href="contact.html">Contact Hub</a></li>
+          <li><a href="terms.html">Usage Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="terms.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container copyright">
+      &copy; 2025 Edu Tech Ecosystem. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    menuToggle.onclick = () => {
+      mobileMenu.classList.toggle('active');
+    };
+
+    // Close menu on link click
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.onclick = () => mobileMenu.classList.remove('active');
+    });
+  </script>
+</body>
+
+</html>

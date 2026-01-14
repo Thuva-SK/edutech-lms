@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Edu Tech</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="../public/app.js"></script>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #EEF2FF;
+            --secondary: #64748B;
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-secondary: #64748B;
+            --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --radius-xl: 16px;
+
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+
+
+        /* Sidebar Styles moved to main.css */
+
+        /* Main Content Styling moved to main.css */
+
+        /* Top Header */
+
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-section-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .profile-img-top {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #E2E8F0;
+        }
+
+        .profile-name-top {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Content Area */
+        .content-body {
+            padding: 30px 40px;
+            max-width: 1000px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* Profile Layout */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #E2E8F0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 30px;
+            margin: 0 auto 20px;
+            display: block;
+            border: 4px solid var(--primary-light);
+        }
+
+        .profile-info-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-info-header h3 {
+            margin: 0 0 5px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .profile-info-header p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .info-group {
+            margin-bottom: 20px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-premium {
+            width: 100%;
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-main);
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .input-premium:focus {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .btn-update {
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-update:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="../public/images/createx_logo.png" alt="Edu Tech Logo">
+            </div>
+
+            <nav class="nav-menu">
+                <a href="student_dashboard.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Overview
+                </a>
+                <a href="student_lessons.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Lessons
+                </a>
+                <a href="student_quizzes.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 00 2 2h10a2 2 0 00 2-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 00 2 2h2a2 2 0 00 2-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    Quizzes
+                </a>
+                <a href="student_ai_tutor.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                    </svg>
+                    AI Tutor
+                </a>
+                <a href="student_profile.html" class="nav-link active">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="contact.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Get Help
+                </a>
+                <button id="logoutBtn" class="nav-link logout-btn">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Panel -->
+        <main class="main-panel">
+            <!-- Mobile Header -->
+            <div class="mobile-header">
+                <div class="mobile-header-logo">
+                    <img src="../public/images/createx_logo.png" alt="Edu Tech Logo">
+                </div>
+                <button class="mobile-toggle-btn" id="mobile-toggle"
+                    onclick="document.getElementById('sidebar').classList.toggle('active')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="flex items-center gap-4">
+                    <span style="font-weight: 700; color: var(--text-main);">My Profile</span>
+                </div>
+
+                <div class="user-nav">
+                    <div class="profile-section-top" onclick="window.location.href='student_profile.html'">
+                        <span class="profile-name-top" id="user-name-top">Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-body">
+                <div class="page-header">
+                    <h2 class="page-title">Personal Settings</h2>
+                    <p class="text-secondary text-sm">Manage your account information and preferences.</p>
+                </div>
+
+                <div class="profile-grid">
+                    <!-- Left: Profile Summary -->
+                    <div class="profile-card">
+
+                        <div class="profile-info-header">
+                            <h3 id="profile-full-name">Loading...</h3>
+                            <p id="profile-username">@loading</p>
+                        </div>
+
+                        <div class="info-group">
+                            <span class="info-label">Current Grade</span>
+                            <div class="info-value" id="profile-grade-display">-</div>
+                        </div>
+
+                        <div class="info-group">
+                            <span class="info-label">Account Type</span>
+                            <div class="info-value">Student Learner</div>
+                        </div>
+
+                        <div class="info-group">
+                            <span class="info-label">Member Since</span>
+                            <div class="info-value" id="profile-join-date">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Edit Form -->
+                    <div class="profile-card">
+                        <h4 style="margin: 0 0 25px; font-weight: 800; font-size: 18px;">Account Details</h4>
+                        <form id="profileForm" class="form-section">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="info-label">Full Name</label>
+                                    <input type="text" id="full_name" class="input-premium"
+                                        placeholder="Enter full name">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="info-label">Email Address</label>
+                                    <input type="email" id="email" class="input-premium" placeholder="Enter email"
+                                        readonly style="background-color: #f1f5f9; cursor: not-allowed; opacity: 0.8;">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="info-label">Grade</label>
+                                    <select id="grade" class="input-premium">
+                                        <option value="Grade 10">Grade 10</option>
+                                        <option value="Grade 11">Grade 11</option>
+                                        <option value="Grade 12">Grade 12</option>
+                                        <option value="Grade 13">Grade 13</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="info-label">Profile Theme Seed</label>
+                                    <input type="text" id="avatar_seed" class="input-premium"
+                                        placeholder="e.g. Felix (changes your avatar)">
+                                </div>
+                            </div>
+
+
+
+                            <button type="submit" class="btn-update">Save Account Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check if user is a student
+            if (!EDUApp.checkRole('student')) return;
+
+            const sessionData = localStorage.getItem('edutech_session');
+            if (sessionData) {
+                const session = JSON.parse(sessionData);
+                currentUser = session.user;
+
+                // Real-time: Refresh user profile from server
+                try {
+                    currentUser = await EDUApp.getMe();
+                } catch (e) {
+                    console.warn("Could not refresh profile, using cached data.");
+                }
+
+                initProfile();
+            } else {
+                window.location.href = 'user_login.html';
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                if (typeof EDUApp !== 'undefined' && EDUApp.logout) EDUApp.logout();
+            });
+
+            if (window.innerWidth <= 1024) {
+                const mobileBtn = document.getElementById('mobile-toggle');
+                if (mobileBtn) mobileBtn.style.display = 'block';
+            }
+        });
+
+        function initProfile() {
+            if (!currentUser) return;
+            // Update Navbar
+            const displayName = currentUser.full_name || currentUser.username;
+            document.getElementById('user-name-top').textContent = displayName;
+
+            // Update Summary Card
+            document.getElementById('profile-full-name').textContent = displayName;
+            document.getElementById('profile-username').textContent = `@${currentUser.username}`;
+            document.getElementById('profile-grade-display').textContent = currentUser.grade || 'Not Set';
+
+            document.getElementById('profile-join-date').textContent = new Date().toLocaleDateString();
+
+            // Populate Form
+            document.getElementById('full_name').value = currentUser.full_name || '';
+            document.getElementById('email').value = currentUser.email || '';
+            document.getElementById('grade').value = currentUser.grade || 'Grade 10';
+            document.getElementById('avatar_seed').value = currentUser.username;
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Saving Changes...';
+            btn.disabled = true;
+
+            const updates = {
+                full_name: document.getElementById('full_name').value,
+                grade: document.getElementById('grade').value,
+                username: document.getElementById('avatar_seed').value
+            };
+
+            try {
+                const result = await EDUApp.updateProfile(currentUser.id, updates);
+                if (result.message) {
+                    EDUApp.showAlert('Profile updated successfully!', 'success');
+                    // Refresh current user data
+                    currentUser = await EDUApp.getMe();
+                    initProfile();
+                }
+            } catch (err) {
+                EDUApp.showAlert('Error updating profile: ' + err.message, 'error');
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

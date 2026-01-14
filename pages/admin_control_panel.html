@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Control - Edu Tech Admin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="../public/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --secondary: #64748b;
+            --bg-main: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a;
+            --text-secondary: #64748b;
+            --shadow-soft: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-card: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07);
+            --radius-xl: 16px;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+
+            /* Admin Theme Colors */
+            --stats-purple: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --stats-coral: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+            --stats-sky: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            --stats-amber: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top left, #f1f5f9, #ffffff);
+            color: var(--text-main);
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 280px;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-logo {
+            padding: 20px 30px 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sidebar-logo img {
+            height: 45px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 10px 20px;
+            overflow-y: auto;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .nav-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 10px 16px 8px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Main Panel */
+        .main-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .top-navbar {
+            height: 80px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 90;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 10px 18px;
+            border-radius: 14px;
+            width: 400px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .search-container:focus-within {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            outline: none;
+            margin-left: 12px;
+            font-size: 14px;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .admin-badge {
+            background: #fef2f2;
+            color: #ef4444;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px;
+            border-radius: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .profile-section:hover {
+            background: #f1f5f9;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Content Area */
+        .content-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+            scroll-behavior: smooth;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-section {
+            margin-bottom: 40px;
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        /* Stat Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card-premium {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #f1f5f9;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card-premium:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .stat-icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .stat-icon-box.purple {
+            background: var(--stats-purple);
+        }
+
+        .stat-icon-box.coral {
+            background: var(--stats-coral);
+        }
+
+        .stat-icon-box.sky {
+            background: var(--stats-sky);
+        }
+
+        .stat-icon-box.amber {
+            background: var(--stats-amber);
+        }
+
+        .stat-info .label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .stat-info .value {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* Generic Card Styling */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Table Styling */
+        .premium-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .premium-table th {
+            text-align: left;
+            padding: 12px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .premium-table tr {
+            transition: all 0.2s ease;
+        }
+
+        .premium-table td {
+            padding: 16px 20px;
+            background: white;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .premium-table td:first-child {
+            border-left: 1px solid #f1f5f9;
+            border-top-left-radius: 14px;
+            border-bottom-left-radius: 14px;
+        }
+
+        .premium-table td:last-child {
+            border-right: 1px solid #f1f5f9;
+            border-top-right-radius: 14px;
+            border-bottom-right-radius: 14px;
+        }
+
+        .premium-table tr:hover td {
+            background: #f8fafc;
+            transform: scale(1.005);
+        }
+
+        /* Status Pills */
+        .badge-pill {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-pill.success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-pill.warning {
+            background: #fef9c3;
+            color: #a16207;
+        }
+
+        .badge-pill.danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .badge-pill.info {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        /* Animation for badges */
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                opacity: 1;
+            }
+
+            70% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 1;
+            }
+        }
+
+        /* Buttons */
+        .btn-premium {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        /* Mobile Adjustments */
+        .mobile-header {
+            display: none;
+            height: 70px;
+            padding: 0 20px;
+            background: white;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="../public/images/createx_logo.png" alt="Edu Tech Logo">
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section-title">Main Dashboard</div>
+                <a href="#" class="nav-link active" onclick="switchTab('overview', event)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Overview
+                </a>
+
+                <div class="nav-section-title">Management</div>
+                <a href="#" class="nav-link" onclick="switchTab('users', event)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    Users
+                </a>
+                <a href="#" class="nav-link" onclick="switchTab('content', event)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Content Review
+                </a>
+                <a href="#" class="nav-link" onclick="switchTab('curriculum', event)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Curriculum
+                </a>
+
+                <div class="nav-section-title">System</div>
+                <a href="#" class="nav-link" onclick="switchTab('logs', event)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                    Activity Logs
+                </a>
+                <a href="#" class="nav-link" onclick="switchTab('backups', event)">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                    </svg>
+                    Backups & Tools
+                </a>
+            </nav>
+
+            <div style="padding: 20px;">
+                <button id="logoutBtn" class="nav-link logout-btn"
+                    style="width: 100%; border: none; background: #fff5f5; color: #e53e3e;">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Log Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Panel -->
+        <main class="main-panel">
+            <div class="mobile-header">
+                <img src="../public/images/createx_logo.png" style="height: 30px;">
+                <button id="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <header class="top-navbar">
+                <div class="search-container">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" placeholder="Search system logs, users, databases...">
+                </div>
+
+                <div class="user-nav">
+                    <div class="admin-badge">System Root</div>
+                    <div class="profile-section">
+                        <img src="" class="profile-img" id="user-avatar-top">
+                        <div class="hidden md:block">
+                            <div class="font-bold text-sm" id="user-name-top">Super Admin</div>
+                            <div class="text-xs text-secondary">Global Administrator</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- Tab: Overview -->
+                <div id="overview" class="tab-content active">
+                    <div class="welcome-section">
+                        <h2 class="welcome-title">System Insights</h2>
+                        <p class="text-secondary text-sm">Monitor real-time infrastructure and user activity.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card-premium">
+                            <div class="stat-icon-box purple"><svg width="24" height="24" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg></div>
+                            <div class="stat-info">
+                                <div class="label">Total Users</div>
+                                <div class="value" id="stats-users">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card-premium">
+                            <div class="stat-icon-box coral"><svg width="24" height="24" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg></div>
+                            <div class="stat-info">
+                                <div class="label">System CPU</div>
+                                <div class="value" id="stats-cpu">--%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card-premium">
+                            <div class="stat-icon-box sky"><svg width="24" height="24" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg></div>
+                            <div class="stat-info">
+                                <div class="label">Total Courses</div>
+                                <div class="value" id="stats-lessons">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card-premium">
+                            <div class="stat-icon-box amber"><svg width="24" height="24" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg></div>
+                            <div class="stat-info">
+                                <div class="label">Pending Alerts</div>
+                                <div class="value" id="stats-alerts">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="grid-template-columns: 2fr 1fr; display: grid; gap: 30px;">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Analytics Summary</h3>
+                            </div>
+                            <div style="display:flex; gap:30px;">
+                                <div>
+                                    <div class="text-xs text-secondary font-bold uppercase">Weekly Active</div>
+                                    <div class="text-2xl font-bold" id="stats-weekly-active">0</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-secondary font-bold uppercase">Completions</div>
+                                    <div class="text-2xl font-bold" id="stats-completions">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title">System Health</h3>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 20px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="text-sm font-medium">DB Connection</span>
+                                    <span class="badge-pill success">Healthy</span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="text-sm font-medium">Email API</span>
+                                    <span class="badge-pill success">Active</span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="text-sm font-medium">Storage</span>
+                                    <span class="badge-pill warning">92% Full</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Users -->
+                <div id="users" class="tab-content">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">User Management</h3>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn-premium btn-primary" onclick="showCreateUserPrompt()">+ New
+                                    User</button>
+                                <button class="btn-premium btn-outline" onclick="loadUsers()">Refresh</button>
+                            </div>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th>User Identity</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Sessions</th>
+                                        <th>Revoked At</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="user-table-body"></tbody>
+                            </table>
+                        </div>
+                        <div id="users-empty" class="hidden text-center py-20 text-secondary">No users found in the
+                            system.</div>
+                    </div>
+                </div>
+
+                <!-- Tab: Content Review -->
+                <div id="content" class="tab-content">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Verification Pipeline</h3>
+                            <button class="btn-premium btn-outline" onclick="loadPendingContent()">Refresh Feed</button>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                            <div>
+                                <h4 class="nav-section-title" style="margin: 0 0 15px 0;">Pending Lessons</h4>
+                                <div id="pending-lessons-container">
+                                    <div id="pending-lessons-empty"
+                                        class="text-center py-10 bg-slate-50 rounded-xl text-secondary">No lessons to
+                                        review.</div>
+                                    <div id="pending-lessons-list" class="hidden"
+                                        style="display: flex; flex-direction: column; gap: 12px;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="nav-section-title" style="margin: 0 0 15px 0;">Pending Quizzes</h4>
+                                <div id="pending-quizzes-container">
+                                    <div id="pending-quizzes-empty"
+                                        class="text-center py-10 bg-slate-50 rounded-xl text-secondary">No quizzes to
+                                        review.</div>
+                                    <div id="pending-quizzes-list" class="hidden"
+                                        style="display: flex; flex-direction: column; gap: 12px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Curriculum -->
+                <div id="curriculum" class="tab-content">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Academic Curriculum</h3>
+                        </div>
+
+                        <div
+                            style="background: #f8fafc; padding: 25px; border-radius: 20px; border: 1px dashed #e2e8f0; margin-bottom: 30px;">
+                            <div style="display:flex; gap:15px; margin-bottom: 20px;">
+                                <input id="curr-name" type="text" placeholder="Curriculum Name (e.g., National)"
+                                    style="flex:1; padding:12px; border-radius:12px; border:1px solid #e2e8f0;">
+                                <input id="curr-year" type="text" placeholder="Year (2025)"
+                                    style="width:150px; padding:12px; border-radius:12px; border:1px solid #e2e8f0;">
+                            </div>
+                            <textarea id="curr-data" placeholder="Paste curriculum JSON structure here..."
+                                style="width:100%; height:150px; padding:15px; border-radius:12px; border:1px solid #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-bottom: 20px; resize: none;"></textarea>
+                            <button onclick="uploadCurriculum()" class="btn-premium btn-primary">Upload &
+                                Publish</button>
+                        </div>
+
+                        <div class="card-header">
+                            <h4 class="card-title" style="font-size: 16px;">System Versions</h4>
+                        </div>
+                        <div id="curriculum-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+                    </div>
+                </div>
+
+                <!-- Tab: Logs -->
+                <div id="logs" class="tab-content">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Audit Trail</h3>
+                            <button class="btn-premium btn-outline" onclick="loadActivityLogs()">Refresh Logs</button>
+                        </div>
+                        <div id="activity-log-container">
+                            <div id="activity-log-empty" class="text-center py-20 text-secondary">No activity logs
+                                recorded.</div>
+                            <div id="activity-log-list" class="hidden"
+                                style="display: flex; flex-direction: column; gap: 10px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Backups -->
+                <div id="backups" class="tab-content">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Infrastructure Tools</h3>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                            <div
+                                style="padding: 20px; background: #fff; border-radius: 16px; border: 1px solid #f1f5f9;">
+                                <h4 class="font-bold mb-2">Database Management</h4>
+                                <p class="text-xs text-secondary mb-4">Export complete SQLite database snapshot.</p>
+                                <button onclick="downloadDB()" class="btn-premium btn-outline"
+                                    style="width: 100%;">Download Snapshot (.sqlite)</button>
+                            </div>
+                            <div
+                                style="padding: 20px; background: #fff; border-radius: 16px; border: 1px solid #f1f5f9;">
+                                <h4 class="font-bold mb-2">Audit Exports</h4>
+                                <p class="text-xs text-secondary mb-4">Download logs for offline analysis.</p>
+                                <div style="display: flex; gap: 10px;">
+                                    <button onclick="exportLogs()" class="btn-premium btn-outline"
+                                        style="flex:1;">JSON</button>
+                                    <button onclick="exportLogsCSV()" class="btn-premium btn-outline"
+                                        style="flex:1;">CSV</button>
+                                </div>
+                            </div>
+                            <div
+                                style="padding: 20px; background: #fff; border-radius: 16px; border: 1px solid #f1f5f9;">
+                                <h4 class="font-bold mb-2">Bulk Import</h4>
+                                <p class="text-xs text-secondary mb-4">Upload curriculum structure from file.</p>
+                                <input id="import-curr-file" type="file" accept="application/json" style="display:none"
+                                    onchange="importCurriculumFile(event)">
+                                <button onclick="document.getElementById('import-curr-file').click()"
+                                    class="btn-premium btn-primary" style="width: 100%;">Select File</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchTab(tabId, event) {
+            if (event) event.preventDefault();
+
+            // Support both direct ID and data-target attribute (for compatibility)
+            const targetId = typeof tabId === 'string' ? tabId : tabId.getAttribute('data-target');
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                // Check if the link's onclick or data-target matches
+                const onclickAttr = link.getAttribute('onclick');
+                if ((onclickAttr && onclickAttr.includes(`'${targetId}'`)) || link.getAttribute('data-target') === targetId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            const targetContent = document.getElementById(targetId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+
+            // Trigger specific loads if needed
+            if (targetId === 'users') loadUsers();
+            if (targetId === 'content') loadPendingContent();
+            if (targetId === 'logs') loadActivityLogs();
+            if (targetId === 'curriculum') loadCurriculums();
+
+            // Close sidebar on mobile after selection
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        }
+
+        // Redirect compatibility for old data-target links
+        function navClick(ev) {
+            ev.preventDefault();
+            const target = ev.currentTarget.getAttribute('data-target');
+            if (target) {
+                // Map old targets to new tab IDs
+                const mapping = {
+                    'stats-grid': 'overview',
+                    'user-table-body': 'users',
+                    'pending-lessons-container': 'content',
+                    'pending-quizzes-container': 'content',
+                    'curriculum-card': 'curriculum',
+                    'activity-log-container': 'logs'
+                };
+                switchTab(mapping[target] || target);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check if user is an admin
+            if (typeof EDUApp === 'undefined' || !EDUApp.checkRole('admin')) return;
+
+            const sessionData = localStorage.getItem('edutech_session') || sessionStorage.getItem('edutech_session');
+            if (!sessionData) { window.location.href = 'user_login.html'; return; }
+
+            const session = JSON.parse(sessionData);
+            if (!session.user || session.user.role !== 'admin') { window.location.href = 'user_login.html'; return; }
+
+            document.getElementById('user-name-top').textContent = session.user.full_name || session.user.username;
+            document.getElementById('user-avatar-top').src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${session.user.username}`;
+
+            // Initial data load
+            await loadStats();
+
+            // Set up logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.onclick = (e) => {
+                    e.preventDefault();
+                    if (EDUApp.logout) EDUApp.logout();
+                };
+            }
+        });
+
+        function showCreateUserPrompt() {
+            const email = prompt('Email for new user');
+            if (!email) return;
+            const username = prompt('Username (optional)') || email.split('@')[0];
+            const role = prompt('Role (admin/teacher/student)', 'student') || 'student';
+            const pw = prompt('Temporary password', Math.random().toString(36).slice(-8));
+            EDUApp.apiRequest('/admin/users', { method: 'POST', body: { username, email, role, password: pw } })
+                .then(() => { alert('User created'); loadUsers(); })
+                .catch(e => { console.error(e); alert('Failed to create user'); });
+        }
+
+        async function loadStats() {
+            try {
+                const stats = await EDUApp.apiRequest('/admin/stats');
+                if (stats) {
+                    document.getElementById('stats-users').textContent = stats.total_users || 0;
+                    document.getElementById('stats-lessons').textContent = stats.total_lessons || 0;
+                    document.getElementById('stats-cpu').textContent = `${stats.cpu_load || 12}%`;
+                    document.getElementById('stats-alerts').textContent = stats.pending_alerts || 0;
+                }
+
+                const analytics = await EDUApp.apiRequest('/admin/analytics/summary');
+                if (analytics) {
+                    document.getElementById('stats-weekly-active').textContent = analytics.weekly_active_users || 0;
+                    document.getElementById('stats-completions').textContent = analytics.lesson_completions || 0;
+                }
+            } catch (err) { console.error('Stats load failed', err); }
+        }
+
+
+
+        async function loadUsers() {
+            try {
+                const users = await EDUApp.apiRequest('/admin/users');
+                const tbody = document.getElementById('user-table-body');
+                const emptyState = document.getElementById('users-empty');
+                tbody.innerHTML = '';
+
+                if (!users || users.length === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    users.forEach(user => {
+                        const tr = document.createElement('tr');
+                        const isVerified = user.is_confirmed || user.email_verified;
+                        tr.innerHTML = `
+                            <td>
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <img src="https://api.dicebear.com/7.x/initials/svg?seed=${user.username}" style="width:32px; height:32px; border-radius:50%;">
+                                    <div>
+                                        <div class="font-bold text-slate-700">${user.username}</div>
+                                        <div class="text-xs text-secondary">${user.email}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge-pill ${user.role === 'admin' ? 'warning' : 'success'}">${user.role}</span></td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 rounded-full ${isVerified ? 'bg-green-500' : 'bg-slate-300'}"></div>
+                                    <span class="text-sm">${isVerified ? 'Verified' : 'Pending'}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <span class="badge-pill" style="background:${user.active_sessions > 0 ? '#dcfce7' : '#f1f5f9'}; color:${user.active_sessions > 0 ? '#166534' : '#64748b'}">
+                                        ${user.active_sessions || 0} active
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="text-xs text-secondary">${user.token_revoked_at ? new Date(user.token_revoked_at).toLocaleString() : '-'}</td>
+                            <td>
+                                <div style="display:flex; gap:10px;">
+                                    <button class="btn-premium btn-outline" style="padding:4px 8px; font-size:10px;" onclick="showUserSessions(${user.id}, '${user.username.replace(/'/g, "\\'")}')">Sessions</button>
+                                    <button class="btn-premium btn-outline" style="padding:4px 8px; font-size:10px; color:#e11d48;" onclick="deleteUser(${user.id})">Delete</button>
+                                </div>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            } catch (err) { console.error('User load failed', err); }
+        }
+
+        async function deleteUser(id) {
+            if (!confirm('Permanently remove this user? This cannot be undone.')) return;
+            try {
+                await EDUApp.apiRequest(`/admin/users/${id}`, { method: 'DELETE' });
+                loadUsers();
+                loadStats();
+            } catch (err) { alert('Failed to remove user'); }
+        }
+
+        async function loadPendingContent() {
+            try {
+                const [lessons, quizzes] = await Promise.all([
+                    EDUApp.apiRequest('/admin/lessons/pending'),
+                    EDUApp.apiRequest('/admin/quizzes/pending')
+                ]);
+
+                // Render Lessons
+                const lContainer = document.getElementById('pending-lessons-list');
+                const lEmpty = document.getElementById('pending-lessons-empty');
+                lContainer.innerHTML = '';
+                if (!lessons || lessons.length === 0) {
+                    lEmpty.classList.remove('hidden');
+                    lContainer.classList.add('hidden');
+                } else {
+                    lEmpty.classList.add('hidden');
+                    lContainer.classList.remove('hidden');
+                    lessons.forEach(l => {
+                        const div = document.createElement('div');
+                        div.className = 'glass-card';
+                        div.style.padding = '15px';
+                        div.style.marginBottom = '10px';
+                        div.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <div>
+                                    <div class="font-bold text-sm">${l.title}</div>
+                                    <div class="text-xs text-secondary">${l.teacher_name || 'Teacher'} • ${l.subject || 'Subject'}</div>
+                                </div>
+                                <div style="display:flex; gap:8px;">
+                                    <button onclick="approveLesson(${l.id})" class="btn-premium btn-primary" style="padding:5px 12px; font-size:11px;">Approve</button>
+                                    <button onclick="rejectLesson(${l.id})" class="btn-premium btn-outline" style="padding:5px 12px; font-size:11px; color:#e11d48;">Reject</button>
+                                </div>
+                            </div>
+                        `;
+                        lContainer.appendChild(div);
+                    });
+                }
+
+                // Render Quizzes
+                const qContainer = document.getElementById('pending-quizzes-list');
+                const qEmpty = document.getElementById('pending-quizzes-empty');
+                qContainer.innerHTML = '';
+                if (!quizzes || quizzes.length === 0) {
+                    qEmpty.classList.remove('hidden');
+                    qContainer.classList.add('hidden');
+                } else {
+                    qEmpty.classList.add('hidden');
+                    qContainer.classList.remove('hidden');
+                    quizzes.forEach(q => {
+                        const div = document.createElement('div');
+                        div.className = 'glass-card';
+                        div.style.padding = '15px';
+                        div.style.marginBottom = '10px';
+                        div.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <div>
+                                    <div class="font-bold text-sm">${q.title}</div>
+                                    <div class="text-xs text-secondary">${q.questions_count || 0} Questions • Grade ${q.grade || '-'}</div>
+                                </div>
+                                <div style="display:flex; gap:8px;">
+                                    <button onclick="approveQuiz(${q.id})" class="btn-premium btn-primary" style="padding:5px 12px; font-size:11px;">Approve</button>
+                                    <button onclick="rejectQuiz(${q.id})" class="btn-premium btn-outline" style="padding:5px 12px; font-size:11px; color:#e11d48;">Reject</button>
+                                </div>
+                            </div>
+                        `;
+                        qContainer.appendChild(div);
+                    });
+                }
+            } catch (e) { console.error('Content load failed', e); }
+        }
+
+        async function loadActivityLogs() {
+            try {
+                const logs = await EDUApp.apiRequest('/admin/logs');
+                const container = document.getElementById('activity-log-list');
+                const empty = document.getElementById('activity-log-empty');
+                container.innerHTML = '';
+                if (!logs || logs.length === 0) {
+                    empty.classList.remove('hidden');
+                    container.classList.add('hidden');
+                } else {
+                    empty.classList.add('hidden');
+                    container.classList.remove('hidden');
+                    logs.slice(0, 20).forEach(log => {
+                        const div = document.createElement('div');
+                        div.style.padding = '12px';
+                        div.style.borderBottom = '1px solid #f1f5f9';
+                        div.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; align-items:start;">
+                                <div>
+                                    <span class="font-bold text-xs uppercase" style="color:var(--primary)">${log.action}</span>
+                                    <p class="text-sm mt-1">${log.details || 'System action'}</p>
+                                </div>
+                                <span class="text-[10px] text-secondary">${new Date(log.timestamp).toLocaleString()}</span>
+                            </div>
+                        `;
+                        container.appendChild(div);
+                    });
+                }
+            } catch (e) { console.error('Logs load failed', e); }
+        }
+
+        async function loadCurriculums() {
+            try {
+                const items = await EDUApp.apiRequest('/admin/curriculum');
+                const container = document.getElementById('curriculum-list');
+                container.innerHTML = '';
+                if (!items || items.length === 0) {
+                    container.innerHTML = '<div class="text-center py-10 text-secondary">No curriculum definitions found.</div>';
+                    return;
+                }
+                items.forEach(it => {
+                    const div = document.createElement('div');
+                    div.className = 'glass-card';
+                    div.style.padding = '15px';
+                    div.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div class="font-bold">${it.name} <span class="text-xs text-secondary">v${it.version}</span></div>
+                                <div class="text-xs text-secondary">Academic Year: ${it.academic_year} • Status: ${it.enabled ? 'Live' : 'Hidden'}</div>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button onclick="showCurriculum(${it.id})" class="btn-premium btn-outline" style="padding:5px 10px; font-size:11px;">View JSON</button>
+                                <button onclick="toggleCurriculum(${it.id}, ${it.enabled})" class="btn-premium btn-outline" style="padding:5px 10px; font-size:11px;">${it.enabled ? 'Disable' : 'Enable'}</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (e) { console.error('Curriculum load failed', e); }
+        }
+
+        async function uploadCurriculum() {
+            const name = document.getElementById('curr-name').value.trim();
+            const year = document.getElementById('curr-year').value.trim();
+            const data = document.getElementById('curr-data').value.trim();
+            if (!name || !year || !data) { alert('All fields required'); return; }
+            try {
+                const parsed = JSON.parse(data);
+                await EDUApp.apiRequest('/admin/curriculum', { method: 'POST', body: { name, academic_year: year, data: parsed } });
+                alert('Curriculum published');
+                document.getElementById('curr-data').value = '';
+                loadCurriculums();
+            } catch (e) { alert('Invalid JSON or publish failed'); }
+        }
+
+        async function toggleCurriculum(id, current) {
+            try {
+                await EDUApp.apiRequest(`/admin/curriculum/${id}`, { method: 'PUT', body: { enabled: !current } });
+                loadCurriculums();
+            } catch (e) { alert('Toggle failed'); }
+        }
+
+        async function downloadDB() {
+            const sessionData = JSON.parse(localStorage.getItem('edutech_session') || sessionStorage.getItem('edutech_session') || '{}');
+            const res = await fetch('/api/admin/backup/db', { headers: { 'Authorization': `Bearer ${sessionData.token}` } });
+            if (!res.ok) { alert('Download failed'); return; }
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'database.sqlite'; a.click();
+        }
+
+        async function exportLogs() {
+            const logs = await EDUApp.apiRequest('/admin/backup/logs');
+            const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'logs.json'; a.click();
+        }
+
+        async function exportLogsCSV() {
+            const sessionData = JSON.parse(localStorage.getItem('edutech_session') || sessionStorage.getItem('edutech_session') || '{}');
+            const res = await fetch('/api/admin/backup/logs/csv', { headers: { 'Authorization': `Bearer ${sessionData.token}` } });
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'logs.csv'; a.click();
+        }
+
+        async function approveLesson(id) {
+            if (!confirm('Approve this lesson?')) return;
+            await EDUApp.apiRequest(`/admin/lessons/${id}/approve`, { method: 'POST' });
+            loadPendingContent(); loadStats();
+        }
+
+        async function rejectLesson(id) {
+            if (!confirm('Reject this lesson?')) return;
+            await EDUApp.apiRequest(`/admin/lessons/${id}/reject`, { method: 'POST' });
+            loadPendingContent(); loadStats();
+        }
+
+        async function approveQuiz(id) {
+            if (!confirm('Approve this quiz?')) return;
+            await EDUApp.apiRequest(`/admin/quizzes/${id}/approve`, { method: 'POST' });
+            loadPendingContent(); loadStats();
+        }
+
+        async function rejectQuiz(id) {
+            if (!confirm('Reject this quiz?')) return;
+            await EDUApp.apiRequest(`/admin/quizzes/${id}/reject`, { method: 'POST' });
+            loadPendingContent(); loadStats();
+        }
+
+        async function showUserSessions(userId, username) {
+            try {
+                const sessions = await EDUApp.apiRequest(`/admin/users/${userId}/sessions`);
+                document.getElementById('sessions-username').textContent = username;
+                const list = document.getElementById('sessions-list');
+                list.innerHTML = sessions && sessions.length ? '' : '<div class="text-secondary text-sm">No active sessions.</div>';
+
+                (sessions || []).forEach(s => {
+                    const div = document.createElement('div');
+                    div.style.padding = '12px';
+                    div.style.borderBottom = '1px solid #f1f5f9';
+                    div.style.display = 'flex';
+                    div.style.justifyContent = 'space-between';
+                    div.style.alignItems = 'center';
+                    div.innerHTML = `
+                        <div>
+                            <div class="text-xs font-bold">${s.ip || 'Unknown IP'}</div>
+                            <div class="text-[10px] text-secondary">Last seen: ${s.last_seen || '-'}</div>
+                        </div>
+                        <button onclick="endSession(${userId}, ${s.id})" class="btn-premium btn-outline" style="padding:4px 8px; font-size:10px; color:#e11d48;" ${!s.active ? 'disabled' : ''}>
+                            ${s.active ? 'End' : 'Terminated'}
+                        </button>
+                    `;
+                    list.appendChild(div);
+                });
+                document.getElementById('sessions-modal').style.display = 'flex';
+            } catch (e) { alert('Failed to load sessions'); }
+        }
+
+        async function endSession(userId, sessionId) {
+            if (!confirm('End this session?')) return;
+            await EDUApp.apiRequest(`/admin/users/${userId}/sessions/${sessionId}/end`, { method: 'POST' });
+            showUserSessions(userId, document.getElementById('sessions-username').textContent);
+            loadUsers();
+        }
+
+        async function showCurriculum(id) {
+            const data = await EDUApp.apiRequest(`/admin/curriculum/${id}`);
+            document.getElementById('curriculum-json').textContent = JSON.stringify(data.data, null, 2);
+            document.getElementById('curriculum-modal').style.display = 'flex';
+        }
+    </script>
+
+    <!-- Modals -->
+    <div id="curriculum-modal" class="modal-overlay"
+        style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:100; align-items:center; justify-content:center; padding:20px;">
+        <div class="glass-card"
+            style="width:100%; max-width:800px; max-height:90vh; display:flex; flex-direction:column;">
+            <div class="card-header">
+                <h3 class="card-title">Curriculum Definition</h3>
+                <button onclick="document.getElementById('curriculum-modal').style.display='none'"
+                    class="btn-premium btn-outline" style="padding:5px 12px;">Close</button>
+            </div>
+            <pre id="curriculum-json"
+                style="flex:1; overflow:auto; margin:20px; padding:20px; background:#0f172a; color:#cbd5e1; border-radius:12px; font-family:'JetBrains Mono',monospace; font-size:12px;"></pre>
+        </div>
+    </div>
+
+    <div id="sessions-modal" class="modal-overlay"
+        style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:100; align-items:center; justify-content:center; padding:20px;">
+        <div class="glass-card" style="width:100%; max-width:500px;">
+            <div class="card-header">
+                <h3 class="card-title">Sessions: <span id="sessions-username"></span></h3>
+                <button onclick="document.getElementById('sessions-modal').style.display='none'"
+                    class="btn-premium btn-outline" style="padding:5px 12px;">Close</button>
+            </div>
+            <div id="sessions-list" style="padding:20px; max-height:400px; overflow:auto;"></div>
+        </div>
+    </div>
+</body>
+
+</html>

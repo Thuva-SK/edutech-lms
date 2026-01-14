@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Quizzes - Edu Tech</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="../public/app.js"></script>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #EEF2FF;
+            --secondary: #64748B;
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-secondary: #64748B;
+            --shadow-soft: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --radius-xl: 16px;
+
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles moved to main.css */
+
+        /* Main Content Styling moved to main.css */
+
+        /* Top Header */
+
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: #F1F5F9;
+            padding: 8px 16px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            outline: none;
+            margin-left: 10px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .user-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .profile-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #E2E8F0;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Content Area */
+        .content-body {
+            padding: 30px 40px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* Filter bar */
+        .filter-bar {
+            background: var(--bg-card);
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #E2E8F0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .filter-select {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .btn-refresh {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-refresh:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Quiz Grid */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .quiz-card-premium {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+
+        .quiz-card-premium:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .subject-badge {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            background: #F1F5F9;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .score-pill {
+            background: #ECFDF5;
+            color: #05CD99;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .quiz-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .quiz-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .quiz-stats span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quiz-footer {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #F1F5F9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .attempts-left {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .action-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="../public/images/createx_logo.png" alt="Edu Tech Logo">
+            </div>
+
+            <nav class="nav-menu">
+                <a href="student_dashboard.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Overview
+                </a>
+                <a href="student_lessons.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Lessons
+                </a>
+                <a href="student_quizzes.html" class="nav-link active">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 00 2 2h10a2 2 0 00 2-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 00 2 2h2a2 2 0 00 2-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    Quizzes
+                </a>
+                <a href="student_ai_tutor.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                    </svg>
+                    AI Tutor
+                </a>
+                <a href="student_profile.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="contact.html" class="nav-link">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Get Help
+                </a>
+                <button id="logoutBtn" class="nav-link logout-btn">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Panel -->
+        <main class="main-panel">
+            <!-- Mobile Header -->
+            <div class="mobile-header">
+                <div class="mobile-header-logo">
+                    <img src="../public/images/createx_logo.png" alt="Edu Tech Logo">
+                </div>
+                <button class="mobile-toggle-btn" id="mobile-toggle"
+                    onclick="document.getElementById('sidebar').classList.toggle('active')">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="search-container">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" placeholder="Search assessments..." id="search-input">
+                </div>
+
+                <div class="user-nav">
+                    <div class="flex items-center gap-4">
+                        <button onclick="document.getElementById('sidebar').classList.toggle('active')"
+                            style="background:none; border:none; color:var(--text-main); display: none;"
+                            id="mobile-toggle">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="profile-section" onclick="window.location.href='student_profile.html'">
+                        <span class="profile-name" id="user-name-top">Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-body">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Performance Assessment</h2>
+                        <p class="text-secondary text-sm">Test your knowledge and track your scores.</p>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span style="font-size: 14px; font-weight: 700; color: var(--text-secondary);">Subject:</span>
+                        <select id="subject-filter" class="filter-select">
+                            <option value="">All Curriculum Subjects</option>
+                        </select>
+                    </div>
+                    <button id="refresh-quizzes" class="btn-refresh">Refresh List</button>
+                </div>
+
+                <div id="quizzes-loading" class="hidden flex justify-center py-20">
+                    <div class="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent"></div>
+                </div>
+
+                <div id="quizzes-empty" class="hidden text-center py-20">
+                    <p class="text-secondary font-bold">No assessments available for your grade.</p>
+                </div>
+
+                <div id="quizzes-container" class="quiz-grid">
+                    <!-- Dynamic Quizzes -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let quizzesData = [];
+        let attemptsData = [];
+
+        const container = document.getElementById('quizzes-container'); // Changed from 'quiz-grid' to 'quizzes-container' to match existing HTML
+        const loading = document.getElementById('quizzes-loading'); // Changed from 'loading-state' to 'quizzes-loading'
+        const empty = document.getElementById('quizzes-empty'); // Changed from 'empty-state' to 'quizzes-empty'
+        const filter = document.getElementById('subject-filter'); // Added back filter element
+        const searchInput = document.getElementById('search-input'); // Added back searchInput element
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check if user is a student
+            if (!EDUApp.checkRole('student')) return;
+
+            const sessionData = localStorage.getItem('edutech_session');
+            if (sessionData) {
+                const session = JSON.parse(sessionData);
+                currentUser = session.user;
+
+                // Real-time: Refresh user profile from server
+                try {
+                    currentUser = await EDUApp.getMe();
+                } catch (e) {
+                    console.warn("Could not refresh profile, using cached data.");
+                }
+
+                updateUserInfo();
+                await loadData(); // Await loadData to ensure data is loaded before rendering
+
+                // Re-add event listeners for filter and search
+                document.getElementById('refresh-quizzes').addEventListener('click', loadData);
+                filter.addEventListener('change', renderQuizzes);
+                searchInput.addEventListener('input', renderQuizzes);
+
+            } else {
+                window.location.href = 'user_login.html';
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                if (typeof EDUApp !== 'undefined' && EDUApp.logout) EDUApp.logout();
+            });
+
+            if (window.innerWidth <= 1024) {
+                const mobileBtn = document.getElementById('mobile-toggle');
+                if (mobileBtn) mobileBtn.style.display = 'block';
+            }
+        });
+
+        function updateUserInfo() {
+            const displayName = currentUser.full_name || currentUser.username;
+            document.getElementById('user-name-top').textContent = displayName;
+        }
+
+        async function loadData() {
+            try {
+                loading.classList.remove('hidden');
+                empty.classList.add('hidden');
+                container.innerHTML = '';
+
+                const [quizzes, attempts] = await Promise.all([
+                    EDUApp.getQuizzes(currentUser.grade || 'Grade 10'), // Pass grade as before
+                    EDUApp.getQuizAttempts(currentUser.id) // Pass user ID as before
+                ]);
+
+                quizzesData = quizzes || [];
+                attemptsData = attempts || [];
+
+                populateFilter(); // Re-add populateFilter
+                renderQuizzes();
+            } catch (e) {
+                console.error(e);
+                empty.classList.remove('hidden');
+            } finally {
+                loading.classList.add('hidden');
+            }
+        }
+
+        // Re-add populateFilter function
+        function populateFilter() {
+            const subjects = [...new Set(quizzesData.map(q => q.subject))];
+            const current = filter.value;
+            filter.innerHTML = '<option value="">All Curriculum Subjects</option>' +
+                subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+            filter.value = current;
+        }
+
+        function renderQuizzes() {
+            const f = filter.value; // Get filter value
+            const s = searchInput.value.toLowerCase(); // Get search input value
+            container.innerHTML = '';
+
+            const filtered = quizzesData.filter(q => (!f || q.subject === f) && (!s || q.title.toLowerCase().includes(s)));
+
+            if (filtered.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            filtered.forEach(quiz => {
+                const quizAttempts = attemptsData.filter(a => a.quiz_id === quiz.id);
+                const bestScore = quizAttempts.length > 0 ? Math.max(...quizAttempts.map(a => a.score)) : null;
+                const remaining = (quiz.retake_limit || 3) - quizAttempts.length;
+
+                const card = document.createElement('div');
+                card.className = 'quiz-card-premium';
+                card.onclick = () => {
+                    if (remaining <= 0) alert('Maximum attempts reached for this assessment.');
+                    else window.location.href = `quiz_room.html?quiz_id=${quiz.id}`;
+                };
+
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <span class="subject-badge">${quiz.subject}</span>
+                        ${quizAttempts.length > 0 ? `<div class="score-pill">Best: ${Math.round(bestScore)}%</div>` : ''}
+                    </div>
+                    <h3 class="quiz-title">${quiz.title}</h3>
+                    <div class="quiz-stats">
+                        <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 00 2 2h10a2 2 0 00 2-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 00 2 2h2a2 2 0 00 2-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg> ${quiz.questions_count || 0} Questions</span>
+                        <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> ${quiz.time_limit || 10} Mins</span>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="attempts-left ${remaining === 0 ? 'text-red-500' : ''}">${remaining} Attempts Left</span>
+                        <span class="action-text">${quizAttempts.length > 0 ? 'Retake assessment →' : 'Start assessment →'}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+
+</html>
